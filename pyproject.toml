@@ -1,0 +1,12 @@
+[project]
+name = "maryland-attorney-sanctions"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "datasette>=0.65.1",
+    "llm>=0.27.1",
+    "poppler-utils>=0.1.0",
+    "sqlite-utils>=3.38",
+]

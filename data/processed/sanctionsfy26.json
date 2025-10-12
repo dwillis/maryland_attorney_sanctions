@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "name": "Duncan Kenner Brent",
+      "action": "Temporary Suspension",
+      "date": "2025-07-25",
+      "reciprocal": "Virginia; District of Columbia",
+      "reason": "Reciprocal suspension based on disciplinary actions in Virginia and the District of Columbia; pending further order from the Supreme Court of Maryland."
+    },
+    {
+      "name": "David Andrew Edelstein",
+      "action": "Disbarment by Consent",
+      "date": "2025-08-18",
+      "effective_date": "2025-08-18",
+      "reason": "Guilty plea to two counts of possession of child pornography; criminal conduct reflecting adversely on fitness as an attorney and conduct prejudicial to the administration of justice."
+    },
+    {
+      "name": "Sonya Nicole Hamlin",
+      "action": "Indefinite Suspension by Consent",
+      "date": "2025-08-20",
+      "effective_date": "2025-08-20",
+      "reason": "Failure to competently and diligently represent a client; failure to communicate scope and fee arrangements; failure to safekeep funds and to maintain trust-account records and monthly reconciliations; misuse of trust funds (deposited unearned fees into personal account and used for office expenses); dishonesty, fraud, deceit, or misrepresentation."
+    },
+    {
+      "name": "Marnitta Lanette King",
+      "action": "Indefinite Suspension",
+      "date": "2025-07-18",
+      "effective_date": "2025-08-17",
+      "reason": "Failure to represent clients competently and diligently; inadequate communication with clients; collection of unreasonable/improper fees; failure to recognize and address conflicts of interest (including filing suit against a client); failure to safekeep unearned fees in trust; failure to withdraw when required; knowingly failing to respond to Bar Counsel; conduct prejudicial to the administration of justice. Reinstatement eligible to be petitioned after six months subject to probationary conditions."
+    },
+    {
+      "name": "James E. McCollum, Jr.",
+      "action": "Disbarment by Consent",
+      "date": "2025-07-31",
+      "effective_date": "2025-07-31",
+      "reason": "Guilty plea to one count of willful failure to pay employment taxes (26 U.S.C. §7202); over 24 years failed to pay over more than $2 million in withheld employment taxes and failed to timely file/pay individual returns for 2020–2023, owing additional federal taxes; conduct reflecting adversely on honesty, trustworthiness, and fitness as an attorney and prejudicial to the administration of justice."
+    },
+    {
+      "name": "Mark R. Raddatz",
+      "action": "Commission Reprimand",
+      "date": "2025-08-27",
+      "reciprocal": "District of Columbia",
+      "reason": "Reciprocal discipline based on District of Columbia informal admonition for communicating with a person known to be represented by counsel without consent and filing an amended settlement agreement without proper notice; additionally failed to report the DC discipline to Bar Counsel; conduct that interferes with the administration of justice."
+    }
+  ]
+}
