@@ -21,8 +21,11 @@ This project downloads, processes, and structures attorney sanction data from th
 │   ├── download_and_concat.sh
 │   ├── process_sanctionsfy_txt.sh
 │   ├── compare_sanctionsfy_json.sh
-│   └── pretty_print_sanctionsfy_json.sh
+│   ├── pretty_print_sanctionsfy_json.sh
+│   └── combine_json.sh
 ├── sanctions.schema.json  # JSON schema for sanctions data
+├── DATA_DICTIONARY.md     # Detailed field documentation
+├── Makefile              # Task runner for common commands
 └── README.md             # This file
 ```
 
@@ -37,12 +40,6 @@ Each sanction record includes:
 - `reason`: Description of the misconduct
 
 For detailed field descriptions and usage examples, see [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
-
-## Documentation
-
-- **[DATA_DICTIONARY.md](DATA_DICTIONARY.md)** - Detailed field definitions and usage examples
-- **[CONTRIBUTING.md](CONTRIBUTING.md)** - Development setup and contribution guidelines
-- **[REORGANIZATION.md](REORGANIZATION.md)** - History of repository reorganization
 
 ## Usage
 
