@@ -28,10 +28,6 @@ combine:
 	@echo "Combining JSON files..."
 	@bash scripts/combine_json.sh
 
-compare:
-	@echo "Comparing JSON files..."
-	@bash scripts/compare_sanctionsfy_json.sh
-
 all: download process format combine
 	@echo "All processing complete!"
 
