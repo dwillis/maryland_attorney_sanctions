@@ -66,7 +66,7 @@ This will download, process, format, and combine all data.
    make process
    # or: bash scripts/process_sanctionsfy_txt.sh
    ```
-   This uses LLM to parse the text files according to the schema and generate JSON files.
+   This uses `llm` and gpt-5-mini to parse the text files according to the schema and generate JSON files.
 
 3. **Pretty-print JSON files:**
    ```bash
