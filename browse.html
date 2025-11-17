@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse & Filter - Maryland Attorney Sanctions</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Maryland Attorney Sanctions</h1>
+        <p>Search, browse, and analyze attorney disciplinary actions</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="search.html">Search</a>
+        <a href="browse.html" class="active">Browse & Filter</a>
+        <a href="actions.html">Actions by Year</a>
+    </nav>
+
+    <main>
+        <h2>Browse & Filter Sanctions</h2>
+
+        <div class="filter-container">
+            <div class="filter-group">
+                <label for="yearFilter">Year:</label>
+                <select id="yearFilter">
+                    <option value="">All Years</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="actionFilter">Action Type:</label>
+                <select id="actionFilter">
+                    <option value="">All Actions</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="reciprocalFilter">Reciprocal:</label>
+                <select id="reciprocalFilter">
+                    <option value="">All</option>
+                    <option value="yes">Reciprocal Only</option>
+                    <option value="no">Non-Reciprocal Only</option>
+                </select>
+            </div>
+
+            <button id="resetButton" class="btn">Reset Filters</button>
+        </div>
+
+        <div id="browseStats" class="stats"></div>
+
+        <div id="resultsContainer"></div>
+    </main>
+
+    <footer>
+        <p>Data source: <a href="https://www.courts.state.md.us/attygrievance/sanctions" target="_blank">Maryland Attorney Grievance Commission</a></p>
+    </footer>
+
+    <script src="browse.js"></script>
+</body>
+</html>
