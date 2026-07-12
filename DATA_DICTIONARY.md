@@ -50,21 +50,24 @@ The full legal name of the attorney receiving the sanction.
 ### `action` (string, required)
 The type of disciplinary action imposed.
 
-**Common Values**:
-- `"Disbarred"` - Permanent removal from practice
-- `"Disbarred by Consent"` - Voluntary disbarment
-- `"Indefinite Suspension"` - Suspension with no specific end date
-- `"Indefinite Suspension by Consent"` - Voluntary indefinite suspension
-- `"[X]-day Suspension"` - Temporary suspension (30-day, 60-day, 90-day, 120-day)
-- `"One-year Suspension"` - One year suspension
-- `"Six-month Suspension"` - Six month suspension
-- `"Reprimand"` - Formal censure
-- `"Reprimand by Consent"` - Voluntary reprimand
-- `"Commission Reprimand"` - Reprimand by commission
-- `"Commission Reprimand by Consent"` - Voluntary commission reprimand
-- `"Interim Suspension"` - Temporary emergency suspension
+**Canonical Form**: `<Base>[ by Consent][ (duration/detail)][ (reciprocal)]`
 
-**Notes**: May include "by Consent" indicating voluntary agreement
+**Base Values**:
+- `"Disbarred"` - Permanent removal from practice
+- `"Indefinite Suspension"` - Suspension with no specific end date
+- `"Suspension"` - Fixed-term suspension; duration in parentheses
+- `"Interim Suspension"` - Temporary emergency suspension
+- `"Temporary Suspension"` - Temporary suspension
+- `"Reprimand"` - Formal censure by the court
+- `"Commission Reprimand"` - Reprimand by the Grievance Commission
+- `"Reprimand by the Court"` - Court-issued reprimand
+- `"Inactive Status"` - Transfer to inactive status
+- `"Resignation"` - Resignation from the bar
+
+**Qualifiers**:
+- `" by Consent"` follows the base when the action was consensual, e.g. `"Disbarred by Consent"`
+- Duration and stay details go in parentheses with numeric units, e.g. `"Suspension by Consent (60 days)"`, `"Suspension (6 months)"`, `"Suspension (30 days, stayed in favor of one year probation)"`
+- `"(reciprocal)"` may appear as a trailing qualifier; the originating jurisdiction is in the `reciprocal` field
 
 ### `date` (string, required)
 The date the sanction was imposed or announced.

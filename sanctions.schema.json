@@ -7,7 +7,7 @@
     },
     "action": {
       "type": "string",
-      "description": "The disciplinary action imposed, e.g. 'Disbarred', 'Disbarred by Consent', 'Indefinite Suspension', 'Reprimand', 'Commission Reprimand', '60-day Suspension'. Include 'by Consent' when the action was consensual."
+      "description": "The disciplinary action imposed. Base values: 'Disbarred', 'Indefinite Suspension', 'Suspension', 'Interim Suspension', 'Temporary Suspension', 'Reprimand', 'Commission Reprimand', 'Reprimand by the Court', 'Inactive Status', 'Resignation'. Append ' by Consent' when consensual. Put duration and stay details in parentheses after the base using numeric units, e.g. 'Suspension by Consent (60 days)', 'Suspension (6 months)', 'Suspension by Consent (30 days, stayed in favor of one year probation)' — never '60-day Suspension', 'Suspended' or 'Disbarment'. Reciprocal qualifier, if the source text notes one, goes last as ' (reciprocal)'."
     },
     "date": {
       "type": "string",
