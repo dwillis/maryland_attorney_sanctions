@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actions by Year - Maryland Attorney Sanctions</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Maryland Attorney Sanctions</h1>
+        <p>Search, browse, and analyze attorney disciplinary actions</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="search.html">Search</a>
+        <a href="browse.html">Browse & Filter</a>
+        <a href="actions.html" class="active">Actions by Year</a>
+    </nav>
+
+    <main>
+        <h2>Actions by Year</h2>
+        <p class="subtitle">Click on an action type to view its trend over time</p>
+
+        <div id="actionsList" class="action-links"></div>
+
+        <div id="chartContainer" class="chart-wrapper">
+            <canvas id="actionChart"></canvas>
+        </div>
+
+        <div id="actionDetails" class="action-details"></div>
+    </main>
+
+    <footer>
+        <p>Data source: <a href="https://www.courts.state.md.us/attygrievance/sanctions" target="_blank">Maryland Attorney Grievance Commission</a></p>
+    </footer>
+
+    <script src="actions.js"></script>
+</body>
+</html>
