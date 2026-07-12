@@ -1,4 +1,4 @@
-.PHONY: help download process format compare combine clean all
+.PHONY: help download process format combine validate db serve clean all
 
 help:
 	@echo "Maryland Attorney Sanctions - Available targets:"
@@ -7,14 +7,16 @@ help:
 	@echo "  process   - Process text files to JSON"
 	@echo "  format    - Pretty-print JSON files"
 	@echo "  combine   - Combine all JSON files into one"
-	@echo "  compare   - Compare JSON files side-by-side"
-	@echo "  all       - Run download, process, format, and combine"
+	@echo "  validate  - Validate the processed JSON files"
+	@echo "  db        - Build docs.db (records, full-text search, embeddings)"
+	@echo "  serve     - Serve docs.db with Datasette"
+	@echo "  all       - Run download, process, format, combine, validate, and db"
 	@echo "  clean     - Remove temporary files"
 	@echo ""
 
 download:
 	@echo "Downloading and processing PDFs..."
-	@bash scripts/download_and_concat.sh
+	@bash scripts/download.sh
 
 process:
 	@echo "Processing text files to JSON..."
@@ -28,12 +30,21 @@ combine:
 	@echo "Combining JSON files..."
 	@bash scripts/combine_json.sh
 
-all: download process format combine
+validate:
+	@echo "Validating JSON files..."
+	@bash scripts/validate_json.sh
+
+db:
+	@echo "Building docs.db..."
+	@bash scripts/build_db.sh
+
+serve:
+	@uv run datasette docs.db --metadata metadata.yaml
+
+all: download process format combine validate db
 	@echo "All processing complete!"
 
 clean:
 	@echo "Cleaning temporary files..."
 	@rm -rf tmp_sanctions/
-	@rm -f all_sanctions.txt
-	@rm -f *.sdiff.txt
 	@echo "Clean complete!"

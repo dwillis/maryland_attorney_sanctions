@@ -11,7 +11,7 @@ This document describes the data structure and fields used in the Maryland Attor
 
 ### Combined File
 - **Location**: `data/processed/all_sanctions_combined.json`
-- **Content**: All sanctions from FY2017-FY2026 combined
+- **Content**: All sanctions from FY2017 onward combined; each record gains a `fiscal_year` field derived from its source file, and missing optional fields are normalized to empty strings
 
 ## JSON Structure
 
@@ -31,6 +31,8 @@ Each file contains an `items` array with individual sanction records:
   ]
 }
 ```
+
+Records in the combined file additionally include `"fiscal_year": number` (e.g. `2017`).
 
 ## Field Definitions
 
@@ -132,6 +134,16 @@ and improper use of trust account."
 - Often lists multiple violations
 - Uses legal terminology
 
+### `fiscal_year` (number, combined file only)
+The Maryland fiscal year of the source report the record came from.
+
+**Format**: Four-digit number
+- Example: `2017` (covers July 2016 - June 2017)
+
+**Notes**:
+- Added by `scripts/combine_json.sh` from the source filename
+- Occasionally differs from the fiscal year implied by `date`, because the Commission sometimes includes an action in an adjacent year's report
+
 ## Data Quality Notes
 
 1. **Empty Fields**: Empty strings (`""`) are used instead of `null` for missing optional data
@@ -159,8 +171,8 @@ jq '.items[] | select(.reciprocal != "") | {name, reciprocal}' \
   data/processed/all_sanctions_combined.json
 ```
 
-### Count sanctions by year
+### Count sanctions by fiscal year
 ```bash
-jq '[.items[].date] | map(.[0:4]) | group_by(.) | map({year: .[0], count: length})' \
+jq '[.items[].fiscal_year] | group_by(.) | map({fiscal_year: .[0], count: length})' \
   data/processed/all_sanctions_combined.json
 ```

@@ -2,10 +2,12 @@
   "type": "object",
   "properties": {
     "name": {
-      "type": "string"
+      "type": "string",
+      "description": "The attorney's full name in 'SURNAME, First Middle' format with the surname in capital letters, e.g. 'ADOFF, Leonard H.'. Suffixes follow the given names, e.g. 'BYRD, Charles Grant, Jr.'."
     },
     "action": {
-      "type": "string"
+      "type": "string",
+      "description": "The disciplinary action imposed, e.g. 'Disbarred', 'Disbarred by Consent', 'Indefinite Suspension', 'Reprimand', 'Commission Reprimand', '60-day Suspension'. Include 'by Consent' when the action was consensual."
     },
     "date": {
       "type": "string",
@@ -14,15 +16,15 @@
     },
     "effective_date": {
       "type": "string",
-      "format": "date",
-      "description": "The effective date of the event in YYYY-MM-DD format, if present."
+      "description": "The effective date of the event in YYYY-MM-DD format if present, otherwise an empty string."
     },
     "reciprocal": {
       "type": "string",
-      "description": "the state(s) or court(s) that shared the action"
+      "description": "The state(s) or court(s) that originated the action, e.g. 'District of Columbia' or 'Virginia', if this is a reciprocal action; otherwise an empty string. Never 'Yes' or 'No'."
     },
     "reason": {
-      "type": "string"
+      "type": "string",
+      "description": "Description of the misconduct that led to the sanction, e.g. 'Failing to safe-keep property; misappropriating client funds held in trust.' Do not begin with 'for'."
     }
   },
   "required": [

@@ -1,0 +1,70 @@
+title: Maryland Attorney Sanctions
+description: Attorney disciplinary sanctions from the Maryland Attorney Grievance Commission, fiscal years 2017-2026.
+license: MIT
+license_url: https://github.com/dwillis/maryland_attorney_sanctions/blob/main/LICENSE
+source: Maryland Attorney Grievance Commission
+source_url: https://www.courts.state.md.us/attygrievance/sanctions
+
+databases:
+  docs:
+    tables:
+      sanctions:
+        title: Attorney Sanctions
+        description: One row per disciplinary action. Fiscal years run July through June (FY2017 = July 2016 - June 2017). Use the search box for full-text search across names, actions, and reasons.
+        facets:
+          - action
+          - fiscal_year
+          - reciprocal
+        sort_desc: date
+        columns:
+          name: Attorney's full name (SURNAME, First Middle)
+          action: Type of disciplinary action imposed
+          date: Date the sanction was imposed (YYYY-MM-DD)
+          effective_date: Date the sanction takes effect, if different from date
+          reciprocal: Jurisdiction that originated the action, if reciprocal; empty for Maryland-originated actions
+          reason: Description of the misconduct that led to the sanction
+          fiscal_year: Maryland fiscal year of the source report
+      embeddings:
+        hidden: true
+      collections:
+        hidden: true
+      _sqlite_migrations:
+        hidden: true
+    queries:
+      sanctions_by_year:
+        title: Sanctions per fiscal year
+        sql: |-
+          SELECT fiscal_year, COUNT(*) AS sanctions
+          FROM sanctions
+          GROUP BY fiscal_year
+          ORDER BY fiscal_year
+      sanctions_by_action:
+        title: Sanctions by action type
+        sql: |-
+          SELECT action, COUNT(*) AS sanctions
+          FROM sanctions
+          GROUP BY action
+          ORDER BY sanctions DESC
+      disbarments:
+        title: All disbarments
+        sql: |-
+          SELECT name, action, date, reciprocal, reason
+          FROM sanctions
+          WHERE action LIKE '%Disbarred%'
+          ORDER BY date DESC
+      reciprocal_actions:
+        title: Reciprocal actions by jurisdiction
+        sql: |-
+          SELECT reciprocal, COUNT(*) AS sanctions
+          FROM sanctions
+          WHERE reciprocal != ''
+          GROUP BY reciprocal
+          ORDER BY sanctions DESC
+      repeat_names:
+        title: Attorneys with multiple sanctions
+        sql: |-
+          SELECT name, COUNT(*) AS sanctions, GROUP_CONCAT(action, '; ') AS actions
+          FROM sanctions
+          GROUP BY name
+          HAVING COUNT(*) > 1
+          ORDER BY sanctions DESC, name

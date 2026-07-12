@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "datasette",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "datasette", "docs.db", "--metadata", "metadata.yaml", "--port", "8801"],
+      "port": 8801
+    }
+  ]
+}
